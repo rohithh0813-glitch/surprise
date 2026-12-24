@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Written in the Stars — Happy Birthday, My Love</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Luxury Editorial), Plus Jakarta Sans (Clean Modern), Caveat (Handwritten Polaroids/Letters) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti for celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Tailwind Theme Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: '#0A2463',
+            midnight: '#051130',
+            sapphire: '#1E40AF',
+            skyice: '#60A5FA',
+            frost: '#DBEAFE',
+            pearl: '#F8FBFF'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="relative selection:bg-sky-300 selection:text-midnight">
+
+  <!-- Ambient Floating Stars & Bubbles Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Floating Ambient Music Button (Bottom Right) -->
+  <button id="musicBtn" onclick="toggleMusic()"
+    class="fixed bottom-5 right-5 z-50 glass-card px-4 py-3 rounded-full flex items-center gap-2.5 text-sm font-medium text-white hover:scale-105 transition cursor-pointer shadow-xl"
+    aria-label="Toggle Background Music">
+    <span id="musicIcon" class="text-lg">🎵</span>
+    <span id="musicLabel" class="hidden sm:inline">Play Dreamy Music</span>
+  </button>
+
+  <!-- Hidden audio element (Plug your own MP3 path into CONFIG.musicUrl below) -->
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <!-- =====================================================================
+       1. DREAMY LOCK SCREEN / SECRET PASSCODE ENTRY OVERLAY
+       ===================================================================== -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4"
+       style="background: radial-gradient(circle at top, #1E40AF 0%, #0A2463 45%, #051130 100%);">
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-sky-400/20 blur-2xl"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-white/15 blur-2xl"></div>
+
+      <div class="text-5xl mb-4 animate-bounce">&#128153;</div>
+      <p class="uppercase tracking-[0.28em] text-xs text-sky-200 font-semibold mb-2">Private Birthday Edition</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3 text-glow">
+        Unlock Your Birthday Surprise
+      </h1><br>
+      <p class="text-sky-100/90 text-sm mb-6 leading-relaxed">
+        I built a little starry world just for you, <span class="gf-name font-semibold text-white">My Love</span>.
+        Enter Date when u locked with me<br><br>
+        Format - dd/mm/yyyy
+      </p>
+
+      <div class="space-y-3">
+        <input id="passcodeInput" type="password" placeholder="Secret word " 
+          class="w-full px-5 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-white placeholder-sky-200/70 text-center focus:outline-none focus:ring-2 focus:ring-sky-300 transition" />
+        <p id="passcodeError" class="text-rose-200 text-xs hidden">Oops! Try again</p>
+
+        <button onclick="attemptUnlock()"
+          class="w-full py-3.5 rounded-2xl bg-white text-royal font-bold shadow-lg hover:bg-sky-50 hover:scale-[1.02] transition cursor-pointer">
+          Unlock Surprise 💙
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN EXPERIENCE CONTAINER
+       ===================================================================== -->
+  <main class="relative z-10">
+
+    <!-- Minimal Glass Top Navigation -->
+    <header class="sticky top-4 z-40 px-4 mb-6">
+      <nav class="max-w-5xl mx-auto glass-card rounded-full px-5 py-3 flex items-center justify-between text-xs sm:text-sm">
+        <a href="#hero" class="font-serif italic font-semibold text-white tracking-wide flex items-center gap-2">
+          <span>✦</span> <span class="gf-name">My Love's Day
+        </a>
+        <div class="hidden md:flex items-center gap-6 text-sky-100 font-medium">
+          <a href="#gallery" class="hover:text-white transition">Memories</a>
+          <a href="#cake" class="hover:text-white transition">Birthday Cake</a>
+          <a href="#letter" class="hover:text-white transition">Love Letter</a>
+          <a href="#game" class="hover:text-white transition">Love Game</a>
+          <a href="#extras" class="hover:text-white transition">Surprises</a>
+        </div>
+        <button onclick="releaseLantern('Happy Birthday 💙')"
+          class="px-3.5 py-1.5 rounded-full bg-white text-royal font-semibold hover:bg-sky-100 transition cursor-pointer">
+          Release Lantern
+        </button>
+      </nav>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION — "WRITTEN IN THE STARS"
+         ===================================================================== -->
+    <section id="hero" class="max-w-6xl mx-auto px-4 pt-8 pb-20 sm:pt-14 sm:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: Editorial Typography & Live Counter -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal visible">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs uppercase tracking-[0.22em] text-sky-100 mb-6">
+            <span>🌙</span> En Nilavin oli nee
+          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-white text-glow mb-5">
+            Happy Birthdayyy,<br />
+            <span class="italic text-sky-200 gf-name">My Love</span>
+          </h1>
+          <p class="text-sky-100/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            In a sky full of a billion stars, somehow every path led me straight to you.
+            Here is a little royal-blue universe celebrating your smile, our memories, and every tomorrow ahead.
+          </p>
+
+          <!-- Live "Time We've Been Together" Counter -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-xl mx-auto lg:mx-0 mb-8">
+            <p class="text-xs uppercase tracking-[0.22em] text-sky-200 font-semibold mb-3 text-center lg:text-left">
+              Time We've Been Together
+            </p>
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <div class="bg-white/10 rounded-2xl py-3 px-2 border border-white/15">
+                <div id="daysCount" class="font-serif text-2xl sm:text-3xl font-bold text-white">0</div>
+                <div class="text-[11px] uppercase tracking-wider text-sky-200">Days</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl py-3 px-2 border border-white/15">
+                <div id="hoursCount" class="font-serif text-2xl sm:text-3xl font-bold text-white">0</div>
+                <div class="text-[11px] uppercase tracking-wider text-sky-200">Hours</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl py-3 px-2 border border-white/15">
+                <div id="minutesCount" class="font-serif text-2xl sm:text-3xl font-bold text-white">0</div>
+                <div class="text-[11px] uppercase tracking-wider text-sky-200">Minutes</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl py-3 px-2 border border-white/15">
+                <div id="secondsCount" class="font-serif text-2xl sm:text-3xl font-bold text-white">0</div>
+                <div class="text-[11px] uppercase tracking-wider text-sky-200">Seconds</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#cake" class="px-7 py-3.5 rounded-full bg-white text-royal font-bold shadow-xl hover:bg-sky-50 hover:scale-105 transition">
+              Make a Wish & Cut Cake 🎂
+            </a>
+            <a href="#letter" class="px-7 py-3.5 rounded-full glass-card text-white font-semibold hover:bg-white/20 transition">
+              Read Love Letter 💌
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Floating Polaroid Stack (3 Photos) -->
+        <div class="lg:col-span-5 flex items-center justify-center min-h-[380px] relative">
+          <div id="heroPolaroids" class="relative w-full max-w-[340px] h-[360px]">
+            <!-- Populated dynamically by JS from CONFIG.heroPhotos -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE POLAROID MEMORY GALLERY
+         ===================================================================== -->
+    <section id="gallery" class="max-w-6xl mx-auto px-4 py-20 reveal">
+      <div class="text-center mb-14">
+        <p class="text-xs uppercase tracking-[0.26em] text-sky-200 font-semibold mb-2">Our Favorite Chapters</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white text-glow mb-3">
+          Polaroid Memory Wall
+        </h2>
+        <p class="text-sky-100/85 max-w-xl mx-auto text-sm sm:text-base">
+          Tap any Polaroid to zoom in and reveal the secret note written behind the moment.
+        </p>
+      </div>
+
+      <div id="polaroidGallery" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 items-start px-2">
+        <!-- Populated dynamically from CONFIG.galleryPhotos -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE 3D-STYLE BIRTHDAY CAKE & WISH RITUAL
+         ===================================================================== -->
+    <section id="cake" class="max-w-4xl mx-auto px-4 py-20 reveal">
+      <div class="glass-card rounded-[2.5rem] p-8 sm:p-12 text-center relative overflow-hidden">
+        <p class="text-xs uppercase tracking-[0.26em] text-sky-200 font-semibold mb-2">Midnight Wish Ritual</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white text-glow mb-3">
+          Make a Wish & Blow Out the Candles
+        </h2>
+        <p class="text-sky-100/90 text-sm sm:text-base mb-10 max-w-lg mx-auto">
+          Tap each flickering candle individually, or press the button below to blow them all out at once!
+        </p>
+
+        <!-- Pure CSS Layered Blue & White Cake -->
+        <div id="cakeWrapper" class="cake-wrapper mb-10">
+          <!-- Candles -->
+          <div class="candles-row" id="candlesRow">
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div><div class="smoke"></div></div>
+          </div>
+
+          <!-- Top Tier -->
+          <div class="cake-tier tier-top">
+            <div class="frosting-drip"></div>
+          </div>
+
+          <!-- Bottom Tier -->
+          <div class="cake-tier tier-bottom">
+            <div class="frosting-drip"></div>
+            <div class="absolute bottom-5 w-full text-center text-sky-100/90 font-hand text-xl tracking-wide">
+              Happy B'day 💙
+            </div>
+          </div>
+
+          <!-- Slice that slides out on "Cut the Cake" -->
+          <div class="cake-slice-cut"></div>
+
+          <!-- Plate -->
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-6">
+          <button onclick="blowAllCandles()"
+            class="px-7 py-3.5 rounded-full bg-white text-royal font-bold shadow-lg hover:bg-sky-50 hover:scale-105 transition cursor-pointer">
+            🌬️ Blow Out Candles
+          </button>
+          <button onclick="cutCake()"
+            class="px-7 py-3.5 rounded-full bg-sapphire border border-sky-300/60 text-white font-semibold hover:bg-blue-700 hover:scale-105 transition cursor-pointer">
+            🔪 Cut the Cake
+          </button>
+          <button onclick="resetCake()"
+            class="px-5 py-3.5 rounded-full bg-white/10 border border-white/25 text-sky-100 text-sm hover:bg-white/20 transition cursor-pointer">
+            Relight
+          </button>
+        </div>
+
+        <!-- Secret Wish Message revealed when candles are blown out -->
+        <div id="wishMessage" class="hidden max-w-lg mx-auto mt-6 p-6 rounded-2xl bg-white/95 text-royal shadow-2xl">
+          <p class="text-2xl mb-1">🎉💙✨</p>
+          <h3 class="font-serif text-2xl font-bold mb-2">Your Wish Is On Its Way!</h3>
+          <p class="text-sm leading-relaxed text-slate-700" id="secretWishText">
+            May this new year bring you endless laughter, peaceful nights, achieved dreams, and me by your side celebrating every single win.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. WAX-SEALED LOVE LETTER (INTERACTIVE ENVELOPE)
+         ===================================================================== -->
+    <section id="letter" class="max-w-4xl mx-auto px-4 py-20 reveal">
+      <div class="text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.26em] text-sky-200 font-semibold mb-2">Sealed With Love</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white text-glow">
+          A Letter For Your Heart
+        </h2>
+      </div>
+
+      <div class="envelope-container">
+        <div id="loveEnvelope" class="envelope-box">
+          <div class="envelope-flap">
+            <p class="text-xs uppercase tracking-[0.25em] text-sky-200 mb-3">To: <span class="gf-name font-bold text-white">My Love</span></p>
+            <button onclick="toggleEnvelope()" class="wax-seal mb-3" aria-label="Open Love Letter">
+              <span class="text-3xl text-white">💙</span>
+            </button>
+            <p id="envelopeHint" class="text-sky-100 text-sm">Tap the royal-blue wax seal to break it open</p>
+          </div>
+
+          <div class="letter-body">
+            <p class="font-hand text-3xl text-sapphire mb-4">My Dearest <span class="gf-name">Love</span>,</p>
+            <div id="loveLetterContent" class="font-serif text-base sm:text-lg leading-relaxed text-slate-700 whitespace-pre-line"></div>
+            <p class="font-hand text-3xl text-sapphire mt-8 text-right">
+              Forever yours,<br />
+              <span class="sender-name">Yours Always</span> 💙
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. PLAYFUL MINI LOVE GAME — "CATCH THE FALLING HEARTS"
+         ===================================================================== -->
+    <section id="game" class="max-w-3xl mx-auto px-4 py-20 reveal">
+      <div class="glass-card rounded-[2.5rem] p-6 sm:p-10 text-center">
+        <p class="text-xs uppercase tracking-[0.26em] text-sky-200 font-semibold mb-2">Mini Love Game</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white text-glow mb-2">
+          Catch the Falling Hearts
+        </h2>
+        <p class="text-sky-100/90 text-sm mb-6">
+          Move your cloud basket (mouse, touch drag, or arrow keys) to catch <strong class="text-white">10 💙 / ⭐</strong> while avoiding raindrops 💧. Reach 10 to unlock your Birthday Coupon!
+        </p>
+
+        <div class="flex items-center justify-between max-w-md mx-auto mb-3 text-sm font-semibold px-2">
+          <span class="bg-white/15 px-4 py-1.5 rounded-full">Score: <span id="gameScore">0</span> / 10</span>
+          <button onclick="startGame()" id="gameStartBtn"
+            class="px-5 py-1.5 rounded-full bg-white text-royal font-bold hover:bg-sky-100 transition cursor-pointer">
+            Start Game
+          </button>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden border border-white/30 bg-midnight/60 mx-auto max-w-md shadow-inner">
+          <canvas id="gameCanvas" class="block w-full touch-none" height="320"></canvas>
+          <!-- Coupon Prize Overlay -->
+          <div id="gameWinOverlay" class="hidden absolute inset-0 bg-royal/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+            <div class="text-5xl mb-3">🎟️💙</div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-2">Coupon Unlocked!</h3>
+            <p class="text-sky-100 text-sm mb-5 leading-relaxed">
+              Good for: <strong>Unlimited Hugs, One Candlelight Dinner Date & Movie Night of Your Choice!</strong>
+            </p>
+            <button onclick="startGame()"
+              class="px-6 py-2.5 rounded-full bg-white text-royal font-bold hover:bg-sky-100 transition cursor-pointer">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CREATIVE EXTRAS ("OPEN WHEN", SPIN WHEEL, 100 REASONS JAR, LANTERNS)
+         ===================================================================== -->
+    <section id="extras" class="max-w-6xl mx-auto px-4 py-20 reveal space-y-20">
+
+      <!-- 7A: "Open When..." Interactive Envelopes -->
+      <div>
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.26em] text-sky-200 font-semibold mb-2">Little Time Capsules</p>
+          <h2 class="font-serif text-4xl font-bold text-white text-glow">"Open When..." Envelopes</h2>
+        </div>
+        <div id="openWhenGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 7B & 7C: Spin the Date Night Wheel + 100 Reasons Jar -->
+      <div class="grid lg:grid-cols-2 gap-10 items-stretch">
+
+        <!-- Spin the Date Night Wheel -->
+        <div class="glass-card rounded-[2.5rem] p-8 text-center flex flex-col items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.24em] text-sky-200 font-semibold mb-2">Birthday Voucher Spinner</p>
+            <h3 class="font-serif text-3xl font-bold text-white mb-2">Spin Our Next Date</h3>
+            <p class="text-sky-100/85 text-sm mb-6">Tap spin to let fate pick our next celebration!</p>
+          </div>
+
+          <div class="relative flex flex-col items-center mb-6">
+            <div class="wheel-pointer -mb-3 z-10"></div>
+            <canvas id="wheelCanvas" width="260" height="260" class="rounded-full shadow-2xl border-4 border-white/80"></canvas>
+          </div>
+
+          <div class="w-full">
+            <button onclick="spinWheel()" id="spinBtn"
+              class="px-8 py-3 rounded-full bg-white text-royal font-bold shadow-lg hover:bg-sky-50 hover:scale-105 transition cursor-pointer">
+              Spin the Wheel ✨
+            </button>
+            <p id="wheelResult" class="mt-4 text-sky-100 font-medium min-h-[24px]"></p>
+          </div>
+        </div>
+
+        <!-- "100 Reasons Why I Love You" Interactive Glass Jar -->
+        <div class="glass-card rounded-[2.5rem] p-8 text-center flex flex-col items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.24em] text-sky-200 font-semibold mb-2">Starlight Jar</p>
+            <h3 class="font-serif text-3xl font-bold text-white mb-2">Reasons Why I Love You</h3>
+            <p class="text-sky-100/85 text-sm mb-6">Tap Me to pull out a new reason card.</p>
+          </div>
+
+        <button onclick="pullReason()"
+    class="group relative w-40 h-44 rounded-b-3xl rounded-t-xl border-2 border-white/60 shadow-[0_0_40px_rgba(147,197,253,0.45)] flex flex-col items-center justify-center hover:scale-105 transition cursor-pointer mb-6">
+
+    <!-- Full Box Photo -->
+    <span class="absolute inset-0 overflow-hidden rounded-b-3xl rounded-t-xl">
+        <img src="WhatsApp Image 2026-12-24 at 4.08.54 PM.jpeg"
+             alt="My Photo"
+             class="w-full h-full object-cover">
+    </span>
+
+    <!-- Jar Lid -->
+    <div class="absolute -top-4 w-28 h-5 rounded-full bg-white/90 border border-sky-200 shadow z-20"></div>
+
+</button>
+
+          <div class="glass-white w-full rounded-2xl p-5 min-h-[110px] flex flex-col items-center justify-center">
+            <p id="reasonNumber" class="text-[11px] uppercase tracking-[0.2em] text-sapphire font-bold mb-1">Reason #1</p>
+            <p id="reasonText" class="font-serif italic text-lg text-royal leading-snug">
+              "Tap the jar above to pull out your first glowing note 💙"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7D: Floating Sky Lantern Wish Launcher -->
+      <div class="glass-card rounded-[2.5rem] p-8 sm:p-12 text-center">
+        <p class="text-xs uppercase tracking-[0.26em] text-slate-800 font-semibold mb-2">Send a Wish to the Sky</p>
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-lbue-950 mb-3">Floating Wish Lanterns</h3>
+        <p class="text-slate-800/85 text-sm max-w-lg mx-auto mb-6">
+          Type a birthday wish and release a glowing blue-and-white lantern into the night sky.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+          <input id="lanternInput" type="text" maxlength="40" placeholder="Write your birthday wish..."
+            class="flex-1 px-5 py-3.5 rounded-full bg-blue-700/15 border border-white/30 text-blue-950 placeholder-sky-200/70 focus:outline-none focus:ring-2 focus:ring-sky-300" />
+          <button onclick="releaseCustomLantern()"
+            class="px-7 py-3.5 rounded-full bg-white text-royal font-bold shadow-lg hover:bg-sky-50 transition cursor-pointer whitespace-nowrap">
+            Release Lantern 🏮
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-12 px-4 text-blue-950/80 text-xs sm:text-sm">
+      <p class="font-serif italic text-lg text-blue-950 mb-1">Made with endless love, just for you 💙</p>
+      <p>Happy Birthday, <span class="gf-name">My Love</span> • Written in the Stars</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Polaroid Photos -->
+  <div id="lightboxModal" onclick="closeLightbox(event)"
+       class="fixed inset-0 z-50 hidden bg-midnight/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-white max-w-lg w-full rounded-3xl p-5 sm:p-6 relative shadow-2xl">
+      <button onclick="closeLightbox()"
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-frost text-royal font-bold hover:bg-sky-200 transition cursor-pointer">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Memory" class="w-full max-h-[380px] object-cover rounded-2xl mb-4 bg-sky-50" />
+      <h4 id="lightboxCaption" class="font-hand text-3xl text-royal text-center mb-1"></h4>
+      <p id="lightboxNote" class="text-sm text-slate-600 text-center leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- "Open When..." Modal -->
+  <div id="openWhenModal" onclick="closeOpenWhen(event)"
+       class="fixed inset-0 z-50 hidden bg-midnight/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-white max-w-md w-full rounded-3xl p-8 text-center relative shadow-2xl">
+      <button onclick="closeOpenWhen()"
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-frost text-royal font-bold hover:bg-sky-200 transition cursor-pointer">
+        ✕
+      </button>
+      <div id="openWhenEmoji" class="text-5xl mb-3"></div>
+      <h4 id="openWhenTitle" class="font-serif text-2xl font-bold text-royal mb-3"></h4>
+      <p id="openWhenBody" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT — EASY CUSTOMIZATION ZONE RIGHT AT THE TOP!
+       ===================================================================== -->
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -31,7 +31,6 @@
         { url: "images/Snapchat-2011233976.jpg", caption: "Sem Holiday Outing", note: "Leave days la onna outing pona moments. Routine life ku naduvula kidaicha happy little breaks.", rot: "3deg" },
         { url: "images/Snapchat-1909932571.jpg", caption: "My Birthday", note: "En birthday anikku serndhu edutha photo. Andha naaloda happiness ku indha photo oru sweet reminder.", rot: "-2.5deg" },
         { url: "images/IMG-20260725-WA0020.jpg", caption: "Jana Nayagan Movie", note: "Jana Nayagan movie paaka pona appo edutha photo. Theatre memories-la innoru special chapter.", rot: "2deg" },
-        { url: "images/Snapchat-1220087233.jpg", caption: "Cultural Revisit", note: "Thirumbavum culturals la edutha oru photo. Ovvoru time um pudhu memories create aagudhu.", rot: "-3deg" },
         { url: "images/Snapchat-1127880194.jpg", caption: "Vadapalani Temple", note: "Onna Vadapalani kovil poi Sami paatha naal. Andha peaceful moment um andha memories um always special.", rot: "2.5deg" },
         { url: "images/Snapchat-978904112.jpg", caption:  "Tea Kingdom", note: "Our Little Hangout , Tea Kingdom-la serndhu spend panna time. Simple place, but namakku special memories.", rot: "-2deg" },
         { url: "images/Snapchat-1716645345.jpg", caption: "Mall Moments", note: "Mall la casual ah edutha oru photo. Plan irundhaalum illanaalum, onna irukkura moments special.", rot: "3deg" },
@@ -49,13 +48,10 @@
         { url: "images/IMG20251121132455.jpg", caption: "KFC", note: "Mall la KFC matum poitu iruntha andha happy moment. Food um fun um serndha oru casual memory.", rot: "-2deg" },
         { url: "images/IMG20250822162028.jpg", caption: "Route - 14 (Velachery)", note: "Bus la pakkathula onna ukkandhu edutha photo. Namma journey la enakku romba favourite ah irukkura memories la onnu ithey bus la namba happy ah irunthurukom ,sad, tension, stress and fights..ellamey oru happy memory.", rot: "-2deg" },
         { url: "images/IMG20250328110917.jpg", caption: "Metro Journey", note: "Metro la serndhu travel panna 1st moment. Destination vida journey dhaan azhagana memory.", rot: "-2deg" },
-        { url: "images/IMG-20261016-WA0021.jpg", caption: "NPTEL & Jailer ", note: "Theatre la capture panna innoru lovely moment .", rot: "-2deg" },
-        { url: "images/IMG_20261211_175145_0646.jpg", caption: "Again Tea Kingdom", note: "Out of all the places in the world, next to you is still my favorite.", rot: "-2deg" },
+        { url: "images/IMG-20261016-WA0021.jpg", caption: "NPTEL & Jailer 2 ", note: "Theatre la capture panna innoru lovely moment .", rot: "-2deg" },
         { url: "images/IMG-20261103-WA0006.jpg", caption: "Random Click", note: "Endha plan um illaama edutha random photo. Aana indha random moments dhaan romba special.", rot: "-2deg" },
-        { url: "images/IMG20260123082246.jpg", caption: "8.15 T0 8.30 view ", note: "Namma daily meet panni pesuna andha place, eppovume periya memory ah irukkum.", rot: "-2deg" },
-        { url: "images/IMG-20261016-WA0013.jpg", caption: "At a parking Click", note: "A random click at parking.", rot: "2deg" },
-       
-       
+        { url: "images/IMG20260123082246.jpg", caption: "8.15 Talks", note: "Namma daily meet panni pesuna andha place, eppovume periya memory ah irukkum.", rot: "-2deg" },
+        
       ],
 
     

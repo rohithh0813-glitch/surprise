@@ -185,17 +185,36 @@
       `).join('');
     }
 
-   function renderGallery() {
-      const grid = document.getElementById('polaroidGallery');
-      grid.innerHTML = CONFIG.galleryPhotos.map((p, i) => `
-        <div class="polaroid mx-auto w-full max-w-[300px]" style="transform: rotate(${p.rot});" onclick="openLightbox(${i})">
-          <div class="polaroid-tape"></div>
-          <img src="${p.url}" alt="${p.caption}" class="w-full h-64 object-cover rounded-sm bg-sky-50" />
-          <p class="font-hand text-2xl text-center mt-3 text-royal">${p.caption}</p>
-          <p class="text-[11px] text-center text-slate-400 mt-1">Tap to read note 💌</p>
+   
+  function renderGallery() {
+    const grid = document.getElementById('polaroidGallery');
+
+    grid.innerHTML = CONFIG.galleryPhotos.map((p, i) => `
+        <div class="polaroid mx-auto w-full max-w-[300px]"
+             style="transform: rotate(${p.rot || '0deg'});"
+             onclick="openLightbox(${i})">
+
+            <div class="polaroid-tape"></div>
+
+            <img
+                src="${p.url}"
+                alt="${p.caption}"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-64 object-cover rounded-sm bg-sky-50"
+            />
+
+            <p class="font-hand text-2xl text-center mt-3 text-royal">
+                ${p.caption}
+            </p>
+
+            <p class="text-[11px] text-center text-slate-400 mt-1">
+                Tap to read note 💌
+            </p>
         </div>
-      `).join('');
-    }
+    `).join('');
+}
+
 
     function openLightbox(idx) {
       const item = CONFIG.galleryPhotos[idx];

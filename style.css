@@ -372,3 +372,20 @@
     object-fit: contain;
     object-position: center;
 }
+
+@media (max-width: 768px) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #polaroidGallery .polaroid {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    #polaroidGallery img {
+        display: block;
+        width: 100%;
+    }
+}

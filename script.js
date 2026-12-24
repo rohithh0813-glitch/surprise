@@ -30,7 +30,6 @@
         { url: "images/Snapchat-1796894335.jpg", caption: "Unforgettable Movie Date", note: "Mall poi movie paartha andha special day. Padam pakala athu vera visiyam  indha naal en favourite memories-la onnu.", rot: "-2deg" },
         { url: "images/Snapchat-2011233976.jpg", caption: "Sem Holiday Outing", note: "Leave days la onna outing pona moments. Routine life ku naduvula kidaicha happy little breaks.", rot: "3deg" },
         { url: "images/Snapchat-1909932571.jpg", caption: "My Birthday", note: "En birthday anikku serndhu edutha photo. Andha naaloda happiness ku indha photo oru sweet reminder.", rot: "-2.5deg" },
-        { url: "images/Snapchat-2023029645.jpg", caption: "My Birthday", note: "En birthday anikku serndhu edutha photo. Andha naaloda happiness ku indha photo oru sweet reminder.", rot: "2deg" },
         { url: "images/IMG-20260725-WA0020.jpg", caption: "Jana Nayagan Movie", note: "Jana Nayagan movie paaka pona appo edutha photo. Theatre memories-la innoru special chapter.", rot: "2deg" },
         { url: "images/Snapchat-1220087233.jpg", caption: "Cultural Revisit", note: "Thirumbavum culturals la edutha oru photo. Ovvoru time um pudhu memories create aagudhu.", rot: "-3deg" },
         { url: "images/Snapchat-1127880194.jpg", caption: "Vadapalani Temple", note: "Onna Vadapalani kovil poi Sami paatha naal. Andha peaceful moment um andha memories um always special.", rot: "2.5deg" },
@@ -46,8 +45,6 @@
         { url: "images/Snapchat-73314141.jpg", caption: "Cultural Click", note: "Culturals la capture panna innoru moment. Namma memory wall la innum oru colourful chapter.", rot: "-2.5deg" },
         { url: "images/IMG-20260317-WA0032.jpg", caption: "Together at the Symposium", note: "Symposium ku onna pona naal. College event um namma memories um serndha special day.", rot: "2deg" },
         { url: "images/WhatsApp Image 2026-12-23 at 9.47.35 PM.jpeg", caption: "Our First Wedding Outing", note: "First time rendu perum serndhu wedding-ku pona naal and late night drive also special.", rot: "2deg" },
-        { url: "images/Photo 1.jpg.jpg", caption: "Back to Favourite Spot", note: "Namma daily meet aagura favourite place.. Evlo photos eduthaalum indha place special dhaan.", rot: "-2deg" },
-        { url: "images/IMG20261001165919.jpg", caption: "Another Outing", note: "Innoru outing, innoru photo, innoru memory. Namma journey la serndha azhagana little moments.", rot: "-2deg" },
         { url: "images/IMG-20260626-WA0046.jpg", caption: "First Marathon", note: "First time early morning marathon-ku onna pona naal. Tiredness-ah vida andha experience romba special and nee first time CM vijay ah patha nal.", rot: "-2deg" },
         { url: "images/IMG20251121132455.jpg", caption: "KFC", note: "Mall la KFC matum poitu iruntha andha happy moment. Food um fun um serndha oru casual memory.", rot: "-2deg" },
         { url: "images/IMG20250822162028.jpg", caption: "Route - 14 (Velachery)", note: "Bus la pakkathula onna ukkandhu edutha photo. Namma journey la enakku romba favourite ah irukkura memories la onnu ithey bus la namba happy ah irunthurukom ,sad, tension, stress and fights..ellamey oru happy memory.", rot: "-2deg" },
@@ -55,8 +52,8 @@
         { url: "images/IMG-20261016-WA0021.jpg", caption: "NPTEL & Jailer ", note: "Theatre la capture panna innoru lovely moment .", rot: "-2deg" },
         { url: "images/IMG_20261211_175145_0646.jpg", caption: "Again Tea Kingdom", note: "Out of all the places in the world, next to you is still my favorite.", rot: "-2deg" },
         { url: "images/IMG-20261103-WA0006.jpg", caption: "Random Click", note: "Endha plan um illaama edutha random photo. Aana indha random moments dhaan romba special.", rot: "-2deg" },
-        { url: "images/IMG-20260626-WA0019.jpg", caption: "Marathon Memories", note: "Marathon day la capture panna innoru moment. Early morning memories-ku oru special place irukku.", rot: "-2deg" },
         { url: "images/IMG20260123082246.jpg", caption: "8.15 T0 8.30 view ", note: "Namma daily meet panni pesuna andha place, eppovume periya memory ah irukkum.", rot: "-2deg" },
+        { url: "images/IMG-20261016-WA0013.jpg", caption: "At a parking Click", note: "A random click at parking.", rot: "2deg" },
        
        
       ],
